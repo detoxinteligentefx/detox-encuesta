@@ -1,717 +1,851 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Detox Inteligente | Bienestar Natural</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --primary: #10b981; 
-    --primary-dark: #059669;
-    --primary-light: #d1fae5;
-    --card-bg: rgba(255, 255, 255, 0.75);
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --font: 'Outfit', sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: var(--font);
-    /* Fondo pastel con multiples gradientes difuminados para un aspecto profesional y vibrante */
-    background-color: #f8fafc;
-    background-image: 
-      radial-gradient(at 10% 10%, #dcfce7 0px, transparent 50%), 
-      radial-gradient(at 90% 10%, #e0f2fe 0px, transparent 50%), 
-      radial-gradient(at 90% 90%, #fce7f3 0px, transparent 50%), 
-      radial-gradient(at 10% 90%, #fef9c3 0px, transparent 50%);
-    background-attachment: fixed;
-    color: var(--text-main);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding: 15px;
-  }
-  .app-container {
-    width: 100%;
-    max-width: 600px;
-    background: var(--card-bg);
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    border-radius: 35px;
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.1), inset 0 0 0 1px rgba(255,255,255,1);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    overflow: hidden;
-  }
-  
-  /* Top Bar & Progress */
-  .header-bar {
-    padding: 24px 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(255,255,255,0.6);
-    background: rgba(255, 255, 255, 0.5);
-  }
-  .brand {
-    font-weight: 900;
-    font-size: 1.3rem;
-    background: linear-gradient(135deg, var(--primary-dark), #34d399);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    letter-spacing: -0.5px;
-  }
-  .brand-emoji {
-    -webkit-text-fill-color: initial;
-    font-size: 1.4rem;
-  }
-  .progress-container {
-    padding: 0 30px;
-    margin-top: 25px;
-  }
-  .progress-text {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-    font-weight: 800;
-    display: flex;
-    justify-content: space-between;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-  }
-  .progress-track {
-    width: 100%;
-    height: 12px;
-    background: rgba(255,255,255,0.8);
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.03);
-    border: 1px solid rgba(255,255,255,1);
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--primary), #34d399);
-    width: 0%;
-    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-    border-radius: 20px;
-  }
-  
-  /* Screens */
-  .screen {
-    display: none;
-    flex-direction: column;
-    padding: 35px 30px 60px;
-    animation: fadeIn 0.5s ease forwards;
-    flex: 1;
-  }
-  .screen.active {
-    display: flex;
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  
-  /* Typography */
-  h1 {
-    font-size: 2.6rem;
-    font-weight: 900;
-    line-height: 1.15;
-    margin-bottom: 15px;
-    color: var(--text-main);
-    letter-spacing: -1px;
-  }
-  .text-gradient {
-    background: linear-gradient(135deg, var(--primary-dark), #3b82f6);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 25px; line-height: 1.35; color: #0f172a; }
-  p.subtitle {
-    font-size: 1.15rem;
-    color: var(--text-muted);
-    margin-bottom: 35px;
-    line-height: 1.6;
-    font-weight: 500;
-  }
-  
-  /* Options */
-  .options-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-bottom: 40px;
-  }
-  .option-btn {
-    background: rgba(255,255,255,0.9);
-    border: 2px solid rgba(255,255,255,1);
-    border-radius: 22px;
-    padding: 18px 24px;
-    font-size: 1.15rem;
-    font-family: var(--font);
-    color: var(--text-main);
-    cursor: pointer;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    font-weight: 600;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-  }
-  .option-btn:hover {
-    background: #ffffff;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
-    border-color: #a7f3d0;
-  }
-  .option-btn.selected {
-    border-color: var(--primary);
-    background: var(--primary-light);
-    color: var(--primary-dark);
-    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.2);
-  }
-  .opt-icon { font-size: 1.6rem; background: #fff; padding: 10px; border-radius: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; }
-  .option-btn.selected .opt-icon { box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
-  
-  /* Buttons */
-  .btn-primary {
-    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-    color: #fff;
-    border: none;
-    padding: 22px;
-    border-radius: 20px;
-    font-size: 1.2rem;
-    font-weight: 800;
-    font-family: var(--font);
-    cursor: pointer;
-    width: 100%;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .btn-primary:hover {
-    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.5);
-    transform: translateY(-3px);
-  }
-  .btn-primary:disabled {
-    background: #cbd5e1;
-    color: #94a3b8;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-  }
-  
-  /* Loading Screen */
-  .loading-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    text-align: center;
-    padding: 40px 24px;
-  }
-  .spinner {
-    width: 90px;
-    height: 90px;
-    border: 7px solid var(--primary-light);
-    border-top-color: var(--primary);
-    border-radius: 50%;
-    animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
-    margin-bottom: 35px;
-  }
-  
-  /* Diagnosis Result */
-  .diag-section {
-    background: rgba(255,255,255,0.85);
-    border: 1px solid rgba(255,255,255,1);
-    border-radius: 24px;
-    padding: 28px;
-    margin-bottom: 22px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-  }
-  .diag-section h3 {
-    font-size: 1.05rem;
-    color: var(--primary-dark);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    font-weight: 900;
-  }
-  .diag-section p {
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: var(--text-main);
-  }
-  .diag-section ul {
-    list-style: none;
-    margin-top: 14px;
-  }
-  .diag-section ul li {
-    position: relative;
-    padding-left: 32px;
-    margin-bottom: 16px;
-    line-height: 1.6;
-    font-size: 1.1rem;
-  }
-  .diag-section ul li::before {
-    content: '✦';
-    position: absolute;
-    left: 0;
-    top: 2px;
-    color: var(--primary);
-    font-size: 1.3rem;
-  }
-  
-  .btn-wa {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    background: linear-gradient(135deg, #1ebe57, #25D366);
-    color: white;
-    text-decoration: none;
-    padding: 22px;
-    border-radius: 20px;
-    font-weight: 900;
-    font-size: 1.25rem;
-    margin-top: 24px;
-    box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .btn-wa:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 45px rgba(37, 211, 102, 0.5);
-  }
-  
-  .btn-secondary {
-    display: block;
-    width: 100%;
-    padding: 18px;
-    margin-top: 18px;
-    background: rgba(255,255,255,0.6);
-    color: var(--text-muted);
-    border: 2px solid transparent;
-    border-radius: 20px;
-    font-size: 1.05rem;
-    font-weight: 800;
-    font-family: var(--font);
-    cursor: pointer;
-    transition: all 0.3s;
-    text-align: center;
-  }
-  .btn-secondary:hover {
-    background: #ffffff;
-    color: var(--text-main);
-    border-color: #cbd5e1;
-    transform: translateY(-2px);
-  }
-  
-  /* Social Card */
-  .social-card {
-    background: rgba(255,255,255,0.9);
-    border: 2px dashed #cbd5e1;
-    border-radius: 24px;
-    padding: 35px 24px;
-    text-align: center;
-    margin-top: 25px;
-  }
-  .social-card h3 {
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: var(--text-main);
-    margin-bottom: 12px;
-  }
-  .social-card p {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    margin-bottom: 25px;
-    line-height: 1.6;
-  }
-  .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-  }
-  .social-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 55px;
-    height: 55px;
-    background: #f1f5f9;
-    border-radius: 18px;
-    color: var(--text-main);
-    text-decoration: none;
-    font-size: 1.8rem;
-    transition: all 0.3s;
-    border: 2px solid transparent;
-  }
-  .social-btn:hover {
-    background: var(--primary-light);
-    color: var(--primary-dark);
-    border-color: var(--primary);
-    transform: translateY(-4px) rotate(5deg);
-    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
-  }
-  
-  .disclaimer {
-    font-size: 0.9rem;
-    color: #94a3b8;
-    text-align: center;
-    margin-top: 35px;
-    line-height: 1.6;
-  }
-  .footer {
-    text-align: center;
-    font-size: 0.9rem;
-    color: #94a3b8;
-    padding: 25px;
-    font-weight: 600;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detox Inteligente | Bienestar Natural</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-light: #d1fae5;
+      --card-bg: rgba(255, 255, 255, 0.75);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --font: 'Outfit', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      /* Fondo pastel con multiples gradientes difuminados para un aspecto profesional y vibrante */
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 10% 10%, #dcfce7 0px, transparent 50%),
+        radial-gradient(at 90% 10%, #e0f2fe 0px, transparent 50%),
+        radial-gradient(at 90% 90%, #fce7f3 0px, transparent 50%),
+        radial-gradient(at 10% 90%, #fef9c3 0px, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 15px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card-bg);
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-radius: 35px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 1);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      overflow: hidden;
+    }
+
+    /* Top Bar & Progress */
+    .header-bar {
+      padding: 24px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, var(--primary-dark), #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-emoji {
+      -webkit-text-fill-color: initial;
+      font-size: 1.4rem;
+    }
+
+    .progress-container {
+      padding: 0 30px;
+      margin-top: 25px;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03);
+      border: 1px solid rgba(255, 255, 255, 1);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #34d399);
+      width: 0%;
+      transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-radius: 20px;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex-direction: column;
+      padding: 35px 30px 60px;
+      animation: fadeIn 0.5s ease forwards;
+      flex: 1;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 15px;
+      color: var(--text-main);
+      letter-spacing: -1px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary-dark), #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 25px;
+      line-height: 1.35;
+      color: #0f172a;
+    }
+
+    p.subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* Options */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    .option-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(255, 255, 255, 1);
+      border-radius: 22px;
+      padding: 18px 24px;
+      font-size: 1.15rem;
+      font-family: var(--font);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .option-btn:hover {
+      background: #ffffff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
+      border-color: #a7f3d0;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.2);
+    }
+
+    .opt-icon {
+      font-size: 1.6rem;
+      background: #fff;
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.selected .opt-icon {
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border: none;
+      padding: 22px;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-family: var(--font);
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 15px 40px rgba(16, 185, 129, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .btn-primary:disabled {
+      background: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Loading Screen */
+    .loading-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      text-align: center;
+      padding: 40px 24px;
+    }
+
+    .spinner {
+      width: 90px;
+      height: 90px;
+      border: 7px solid var(--primary-light);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 35px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Diagnosis Result */
+    .diag-section {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 1);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    }
+
+    .diag-section h3 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 900;
+    }
+
+    .diag-section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    .diag-section ul {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .diag-section ul li {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    .diag-section ul li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      top: 2px;
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #1ebe57, #25D366);
+      color: white;
+      text-decoration: none;
+      padding: 22px;
+      border-radius: 20px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      margin-top: 24px;
+      box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-wa:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 45px rgba(37, 211, 102, 0.5);
+    }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 18px;
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.6);
+      color: var(--text-muted);
+      border: 2px solid transparent;
+      border-radius: 20px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+    }
+
+    .btn-secondary:hover {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+    }
+
+    /* Social Card */
+    .social-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px dashed #cbd5e1;
+      border-radius: 24px;
+      padding: 35px 24px;
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .social-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .social-card p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 55px;
+      height: 55px;
+      background: #f1f5f9;
+      border-radius: 18px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px solid transparent;
+    }
+
+    .social-btn svg {
+      width: 26px;
+      height: 26px;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .social-btn.instagram:hover {
+      background: #fdf2f8;
+      color: #e1306c;
+      border-color: #fbcfe8;
+      transform: translateY(-4px) rotate(5deg);
+      box-shadow: 0 10px 20px rgba(225, 48, 108, 0.15);
+    }
+
+    .social-btn.facebook:hover {
+      background: #eff6ff;
+      color: #1877f2;
+      border-color: #bfdbfe;
+      transform: translateY(-4px) rotate(-5deg);
+      box-shadow: 0 10px 20px rgba(24, 119, 242, 0.15);
+    }
+
+    .disclaimer {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 35px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      padding: 25px;
+      font-weight: 600;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="app-container">
-  
-  <div class="header-bar" id="headerBar">
-    <div class="brand"><span class="brand-emoji">🌿</span> Detox Inteligente</div>
-    <div style="font-weight: 800; font-size: 0.9rem; color: var(--primary-dark); background: var(--primary-light); padding: 8px 14px; border-radius: 20px; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.1);">Asesoría 1 a 1</div>
-  </div>
+  <div class="app-container">
 
-  <div class="progress-container" id="progressContainer">
-    <div class="progress-text">
-      <span id="progressStep">Paso 0 de 6</span>
-      <span id="progressPct">0%</span>
+    <div class="header-bar" id="headerBar">
+      <div class="brand"><span class="brand-emoji">🌿</span> Detox Inteligente</div>
+      <div
+        style="font-weight: 800; font-size: 0.9rem; color: var(--primary-dark); background: var(--primary-light); padding: 8px 14px; border-radius: 20px; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.1);">
+        Asesoría 1 a 1</div>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressBar"></div>
-    </div>
-  </div>
 
-  <!-- Screen 0: Inicio -->
-  <div class="screen active" id="screen-0">
-    <h1 style="text-align:center; margin-top: 35px;">Descubre qué necesita<br><span class="text-gradient">tu cuerpo hoy</span> ✨</h1>
-    <p class="subtitle" style="text-align:center; margin-bottom: 45px;">Responde 6 preguntas sencillas y recibe una orientación de salud completamente personalizada.</p>
-    
-    <div class="diag-section" style="text-align:center; background: rgba(255,255,255,0.9); border: none; box-shadow: 0 15px 35px rgba(16, 185, 129, 0.1);">
-      <p style="font-weight:800; color: var(--primary-dark); font-size: 1.2rem;">⏱ Solo te tomará 2 minutos.</p>
-    </div>
-    
-    <div style="margin-top: auto; padding-top: 40px;">
-      <button class="btn-primary" onclick="goTo(1)">Comenzar ahora →</button>
-    </div>
-  </div>
-
-  <!-- Screen 1 -->
-  <div class="screen" id="screen-1">
-    <h2>1. Si pudieras mejorar algo de tu salud hoy, ¿qué sería?</h2>
-    <div class="options-grid" id="opts-1">
-      <button class="option-btn" onclick="select(1, 'energia', '⚡', 'Tener mas energia y vitalidad')"><span class="opt-icon">⚡</span> Tener más energía y vitalidad</button>
-      <button class="option-btn" onclick="select(1, 'peso', '🏃', 'Perder peso y tonificar')"><span class="opt-icon">🏃</span> Perder peso y tonificar mi cuerpo</button>
-      <button class="option-btn" onclick="select(1, 'sueno', '😴', 'Dormir mejor y descansar')"><span class="opt-icon">😴</span> Dormir mejor y descansar de verdad</button>
-      <button class="option-btn" onclick="select(1, 'estres', '🧘', 'Reducir el estres y ansiedad')"><span class="opt-icon">🧘</span> Reducir el estrés y la ansiedad</button>
-      <button class="option-btn" onclick="select(1, 'digestion', '🩺', 'Mejorar salud digestiva')"><span class="opt-icon">🩺</span> Mejorar mi salud digestiva</button>
-    </div>
-    <button class="btn-primary" id="next-1" onclick="goTo(2)" disabled>Continuar →</button>
-  </div>
-
-  <!-- Screen 2 -->
-  <div class="screen" id="screen-2">
-    <h2>2. ¿Cómo te sientes la mayor parte del día?</h2>
-    <div class="options-grid" id="opts-2">
-      <button class="option-btn" onclick="select(2, 'bajo', '😴', 'Cansado/a, sin energia')"><span class="opt-icon">😴</span> Cansada/o, sin energía desde temprano</button>
-      <button class="option-btn" onclick="select(2, 'medio', '😐', 'Regular, con altibajos')"><span class="opt-icon">😐</span> Regular — algunos altibajos</button>
-      <button class="option-btn" onclick="select(2, 'medio2', '🔄', 'Activo/a pero con bajones')"><span class="opt-icon">🔄</span> Activa/o pero con bajones frecuentes</button>
-      <button class="option-btn" onclick="select(2, 'alto', '😊', 'Bastante bien')"><span class="opt-icon">😊</span> Bastante bien en general</button>
-    </div>
-    <button class="btn-primary" id="next-2" onclick="goTo(3)" disabled>Continuar →</button>
-  </div>
-
-  <!-- Screen 3 -->
-  <div class="screen" id="screen-3">
-    <h2>3. ¿Cómo es tu digestión actualmente?</h2>
-    <div class="options-grid" id="opts-3">
-      <button class="option-btn" onclick="select(3, 'mal', '😣', 'Pesada, hinchazon constante')"><span class="opt-icon">😣</span> Pesada, hinchazón constante</button>
-      <button class="option-btn" onclick="select(3, 'irregular', '⚠️', 'Irregular, estrenimiento')"><span class="opt-icon">⚠️</span> Irregular — estreñimiento o diarrea</button>
-      <button class="option-btn" onclick="select(3, 'medio', '🔄', 'Normal pero con gases')"><span class="opt-icon">🔄</span> Normal pero con gases ocasionales</button>
-      <button class="option-btn" onclick="select(3, 'bien', '✅', 'Buena, sin molestias')"><span class="opt-icon">✅</span> Buena, sin molestias</button>
-    </div>
-    <button class="btn-primary" id="next-3" onclick="goTo(4)" disabled>Continuar →</button>
-  </div>
-
-  <!-- Screen 4 -->
-  <div class="screen" id="screen-4">
-    <h2>4. ¿Con qué frecuencia sientes ansiedad por comer?</h2>
-    <div class="options-grid" id="opts-4">
-      <button class="option-btn" onclick="select(4, 'alta', '🚨', 'Todos los dias, cuesta controlar')"><span class="opt-icon">🚨</span> Todos los días, me cuesta controlarlo</button>
-      <button class="option-btn" onclick="select(4, 'media', '⚠️', 'Varias veces a la semana')"><span class="opt-icon">⚠️</span> Varias veces a la semana</button>
-      <button class="option-btn" onclick="select(4, 'baja', '🔄', 'Ocasionalmente')"><span class="opt-icon">🔄</span> Ocasionalmente</button>
-      <button class="option-btn" onclick="select(4, 'nula', '✅', 'Casi nunca')"><span class="opt-icon">✅</span> Casi nunca</button>
-    </div>
-    <button class="btn-primary" id="next-4" onclick="goTo(5)" disabled>Continuar →</button>
-  </div>
-
-  <!-- Screen 5 -->
-  <div class="screen" id="screen-5">
-    <h2>5. ¿Cómo calificas tu descanso nocturno?</h2>
-    <div class="options-grid" id="opts-5">
-      <button class="option-btn" onclick="select(5, 'malo', '😫', 'Muy malo, no descanso')"><span class="opt-icon">😫</span> Muy malo — me desvelo o no descanso</button>
-      <button class="option-btn" onclick="select(5, 'regular', '😕', 'Regular, no me recupero')"><span class="opt-icon">😕</span> Regular — duermo pero no me recupero</button>
-      <button class="option-btn" onclick="select(5, 'medio', '😐', 'Aceptable, podria mejorar')"><span class="opt-icon">😐</span> Aceptable, podría mejorar</button>
-      <button class="option-btn" onclick="select(5, 'bien', '😴', 'Bueno, duermo bien')"><span class="opt-icon">😴</span> Bueno, duermo bien</button>
-    </div>
-    <button class="btn-primary" id="next-5" onclick="goTo(6)" disabled>Continuar →</button>
-  </div>
-
-  <!-- Screen 6 -->
-  <div class="screen" id="screen-6">
-    <h2>6. ¿Estás abierta/o a mejorar tu salud con productos naturales?</h2>
-    <div class="options-grid" id="opts-6">
-      <button class="option-btn" onclick="select(6, 'si_ya', '💚', 'Si, estoy muy motivado/a')"><span class="opt-icon">💚</span> Sí, estoy muy motivada/o a empezar ya</button>
-      <button class="option-btn" onclick="select(6, 'si_info', '🤔', 'Si, quiero conocer mas primero')"><span class="opt-icon">🤔</span> Sí, aunque quiero conocer más primero</button>
-      <button class="option-btn" onclick="select(6, 'habitos', '🌱', 'Prefiero solo ajustar mis habitos')"><span class="opt-icon">🌱</span> Prefiero solo ajustar mis hábitos</button>
-      <button class="option-btn" onclick="select(6, 'duda', '❓', 'Aun no estoy seguro/a')"><span class="opt-icon">❓</span> Aún no estoy segura/o</button>
-    </div>
-    <button class="btn-primary" id="next-6" onclick="showLoading()" disabled>Ver mi diagnóstico →</button>
-  </div>
-
-  <!-- Loading Screen -->
-  <div class="screen" id="screen-loading">
-    <div class="loading-box">
-      <div class="spinner"></div>
-      <h2 style="font-size: 2rem; margin-bottom: 15px;">Analizando...</h2>
-      <p class="subtitle" style="font-size: 1.2rem;">Preparando tu orientación de bienestar personalizada ✨</p>
-    </div>
-  </div>
-
-  <!-- Result Screen -->
-  <div class="screen" id="screen-diagnosis">
-    <div style="text-align: center; margin-bottom: 35px;">
-      <div style="font-size: 3.5rem; margin-bottom: 10px;">✨</div>
-      <h1 class="text-gradient" style="font-size: 2.4rem; margin-bottom: 10px;">Tu Perfil de Bienestar</h1>
-      <p style="color: var(--text-muted); font-size: 1.15rem; font-weight: 600;">Basado en tus respuestas</p>
-    </div>
-    
-    <div class="diag-section">
-      <h3>📋 Estado General</h3>
-      <p id="diag-estado"></p>
-    </div>
-    
-    <div class="diag-section">
-      <h3>🔎 Posibles Causas</h3>
-      <p id="diag-causas"></p>
-    </div>
-    
-    <div class="diag-section">
-      <h3>✨ Hábitos Recomendados</h3>
-      <ul id="diag-habitos"></ul>
-    </div>
-    
-    <div class="diag-section">
-      <h3>🌿 Apoyo Nutracéutico</h3>
-      <p style="margin-bottom: 12px; font-weight: 600; color: var(--text-main);">Para complementar tus hábitos de forma orgánica:</p>
-      <ul id="diag-productos"></ul>
-    </div>
-    
-    <div style="background: #ffffff; padding: 35px 24px; border: 2px solid var(--primary-light); border-radius: 25px; margin-top: 35px; text-align: center; box-shadow: 0 15px 40px rgba(16, 185, 129, 0.08);">
-      <h2 style="margin-bottom: 15px; font-size: 1.8rem; color: var(--primary-dark);">Pasa a la acción 💚</h2>
-      <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 25px; line-height: 1.6;">Habla conmigo directamente en WhatsApp para recibir tu protocolo exacto y asesoría personalizada sin costo.</p>
-      <a id="btn-wa-si" href="#" class="btn-wa" target="_blank" rel="noopener">
-        <span style="font-size: 1.6rem;">💬</span> Escribir por WhatsApp
-      </a>
-      
-      <button class="btn-secondary" onclick="showThanks()">No por ahora, gracias</button>
-    </div>
-    
-    <div class="disclaimer">
-      ⚠️ <strong>Aviso:</strong> Esta orientación es de carácter informativo. No reemplaza la consulta médica profesional ni constituye un diagnóstico clínico.
-    </div>
-  </div>
-
-  <!-- Thank You Screen -->
-  <div class="screen" id="screen-thanks">
-    <div style="text-align: center; margin-top: 40px;">
-      <div style="font-size: 4rem; margin-bottom: 25px;">🌿</div>
-      <h1 class="text-gradient" style="font-size: 2.4rem; margin-bottom: 20px;">¡Gracias por tu tiempo!</h1>
-      <p class="subtitle" style="font-size: 1.2rem; margin-bottom: 35px; color: var(--text-main);">Recuerda que cada pequeño paso hacia tu bienestar cuenta. Si en algún momento decides dar ese siguiente paso, estaremos aquí para acompañarte. 💚</p>
-      
-      <div class="social-card">
-        <h3>Únete a nuestra comunidad</h3>
-        <p>Síguenos para más consejos de bienestar natural, recetas detox y motivación diaria.</p>
-        <div class="social-links">
-          <a href="https://www.instagram.com/Detox_Inteligente" target="_blank" class="social-btn">📷</a>
-          <a href="https://www.facebook.com/profile.php?id=61589146181542" target="_blank" class="social-btn">👥</a>
-        </div>
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-text">
+        <span id="progressStep">Paso 0 de 6</span>
+        <span id="progressPct">0%</span>
       </div>
-      
-      <button class="btn-secondary" style="margin-top: 45px; border: 2px solid #e2e8f0; background: #fff;" onclick="goTo(0)">↻ Reiniciar encuesta</button>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Screen 0: Inicio -->
+    <div class="screen active" id="screen-0">
+      <h1 style="text-align:center; margin-top: 35px;">Descubre qué necesita<br><span class="text-gradient">tu cuerpo
+          hoy</span> ✨</h1>
+      <p class="subtitle" style="text-align:center; margin-bottom: 45px;">Responde 6 preguntas sencillas y recibe una
+        orientación de salud completamente personalizada.</p>
+
+      <div class="diag-section"
+        style="text-align:center; background: rgba(255,255,255,0.9); border: none; box-shadow: 0 15px 35px rgba(16, 185, 129, 0.1);">
+        <p style="font-weight:800; color: var(--primary-dark); font-size: 1.2rem;">⏱ Solo te tomará 2 minutos.</p>
+      </div>
+
+      <div style="margin-top: auto; padding-top: 40px;">
+        <button class="btn-primary" onclick="goTo(1)">Comenzar ahora →</button>
+      </div>
+    </div>
+
+    <!-- Screen 1 -->
+    <div class="screen" id="screen-1">
+      <h2>1. Si pudieras mejorar algo de tu salud hoy, ¿qué sería?</h2>
+      <div class="options-grid" id="opts-1">
+        <button class="option-btn" onclick="select(1, 'energia', '⚡', 'Tener mas energia y vitalidad')"><span
+            class="opt-icon">⚡</span> Tener más energía y vitalidad</button>
+        <button class="option-btn" onclick="select(1, 'peso', '🏃', 'Perder peso y tonificar')"><span
+            class="opt-icon">🏃</span> Perder peso y tonificar mi cuerpo</button>
+        <button class="option-btn" onclick="select(1, 'sueno', '😴', 'Dormir mejor y descansar')"><span
+            class="opt-icon">😴</span> Dormir mejor y descansar de verdad</button>
+        <button class="option-btn" onclick="select(1, 'estres', '🧘', 'Reducir el estres y ansiedad')"><span
+            class="opt-icon">🧘</span> Reducir el estrés y la ansiedad</button>
+        <button class="option-btn" onclick="select(1, 'digestion', '🩺', 'Mejorar salud digestiva')"><span
+            class="opt-icon">🩺</span> Mejorar mi salud digestiva</button>
+      </div>
+      <button class="btn-primary" id="next-1" onclick="goTo(2)" disabled>Continuar →</button>
+    </div>
+
+    <!-- Screen 2 -->
+    <div class="screen" id="screen-2">
+      <h2>2. ¿Cómo te sientes la mayor parte del día?</h2>
+      <div class="options-grid" id="opts-2">
+        <button class="option-btn" onclick="select(2, 'bajo', '😴', 'Cansado/a, sin energia')"><span
+            class="opt-icon">😴</span> Cansada/o, sin energía desde temprano</button>
+        <button class="option-btn" onclick="select(2, 'medio', '😐', 'Regular, con altibajos')"><span
+            class="opt-icon">😐</span> Regular — algunos altibajos</button>
+        <button class="option-btn" onclick="select(2, 'medio2', '🔄', 'Activo/a pero con bajones')"><span
+            class="opt-icon">🔄</span> Activa/o pero con bajones frecuentes</button>
+        <button class="option-btn" onclick="select(2, 'alto', '😊', 'Bastante bien')"><span class="opt-icon">😊</span>
+          Bastante bien en general</button>
+      </div>
+      <button class="btn-primary" id="next-2" onclick="goTo(3)" disabled>Continuar →</button>
+    </div>
+
+    <!-- Screen 3 -->
+    <div class="screen" id="screen-3">
+      <h2>3. ¿Cómo es tu digestión actualmente?</h2>
+      <div class="options-grid" id="opts-3">
+        <button class="option-btn" onclick="select(3, 'mal', '😣', 'Pesada, hinchazon constante')"><span
+            class="opt-icon">😣</span> Pesada, hinchazón constante</button>
+        <button class="option-btn" onclick="select(3, 'irregular', '⚠️', 'Irregular, estrenimiento')"><span
+            class="opt-icon">⚠️</span> Irregular — estreñimiento o diarrea</button>
+        <button class="option-btn" onclick="select(3, 'medio', '🔄', 'Normal pero con gases')"><span
+            class="opt-icon">🔄</span> Normal pero con gases ocasionales</button>
+        <button class="option-btn" onclick="select(3, 'bien', '✅', 'Buena, sin molestias')"><span
+            class="opt-icon">✅</span> Buena, sin molestias</button>
+      </div>
+      <button class="btn-primary" id="next-3" onclick="goTo(4)" disabled>Continuar →</button>
+    </div>
+
+    <!-- Screen 4 -->
+    <div class="screen" id="screen-4">
+      <h2>4. ¿Con qué frecuencia sientes ansiedad por comer?</h2>
+      <div class="options-grid" id="opts-4">
+        <button class="option-btn" onclick="select(4, 'alta', '🚨', 'Todos los dias, cuesta controlar')"><span
+            class="opt-icon">🚨</span> Todos los días, me cuesta controlarlo</button>
+        <button class="option-btn" onclick="select(4, 'media', '⚠️', 'Varias veces a la semana')"><span
+            class="opt-icon">⚠️</span> Varias veces a la semana</button>
+        <button class="option-btn" onclick="select(4, 'baja', '🔄', 'Ocasionalmente')"><span class="opt-icon">🔄</span>
+          Ocasionalmente</button>
+        <button class="option-btn" onclick="select(4, 'nula', '✅', 'Casi nunca')"><span class="opt-icon">✅</span> Casi
+          nunca</button>
+      </div>
+      <button class="btn-primary" id="next-4" onclick="goTo(5)" disabled>Continuar →</button>
+    </div>
+
+    <!-- Screen 5 -->
+    <div class="screen" id="screen-5">
+      <h2>5. ¿Cómo calificas tu descanso nocturno?</h2>
+      <div class="options-grid" id="opts-5">
+        <button class="option-btn" onclick="select(5, 'malo', '😫', 'Muy malo, no descanso')"><span
+            class="opt-icon">😫</span> Muy malo — me desvelo o no descanso</button>
+        <button class="option-btn" onclick="select(5, 'regular', '😕', 'Regular, no me recupero')"><span
+            class="opt-icon">😕</span> Regular — duermo pero no me recupero</button>
+        <button class="option-btn" onclick="select(5, 'medio', '😐', 'Aceptable, podria mejorar')"><span
+            class="opt-icon">😐</span> Aceptable, podría mejorar</button>
+        <button class="option-btn" onclick="select(5, 'bien', '😴', 'Bueno, duermo bien')"><span
+            class="opt-icon">😴</span> Bueno, duermo bien</button>
+      </div>
+      <button class="btn-primary" id="next-5" onclick="goTo(6)" disabled>Continuar →</button>
+    </div>
+
+    <!-- Screen 6 -->
+    <div class="screen" id="screen-6">
+      <h2>6. ¿Estás abierta/o a mejorar tu salud con productos naturales?</h2>
+      <div class="options-grid" id="opts-6">
+        <button class="option-btn" onclick="select(6, 'si_ya', '💚', 'Si, estoy muy motivado/a')"><span
+            class="opt-icon">💚</span> Sí, estoy muy motivada/o a empezar ya</button>
+        <button class="option-btn" onclick="select(6, 'si_info', '🤔', 'Si, quiero conocer mas primero')"><span
+            class="opt-icon">🤔</span> Sí, aunque quiero conocer más primero</button>
+        <button class="option-btn" onclick="select(6, 'habitos', '🌱', 'Prefiero solo ajustar mis habitos')"><span
+            class="opt-icon">🌱</span> Prefiero solo ajustar mis hábitos</button>
+        <button class="option-btn" onclick="select(6, 'duda', '❓', 'Aun no estoy seguro/a')"><span
+            class="opt-icon">❓</span> Aún no estoy segura/o</button>
+      </div>
+      <button class="btn-primary" id="next-6" onclick="showLoading()" disabled>Ver mi diagnóstico →</button>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="screen" id="screen-loading">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <h2 style="font-size: 2rem; margin-bottom: 15px;">Analizando...</h2>
+        <p class="subtitle" style="font-size: 1.2rem;">Preparando tu orientación de bienestar personalizada ✨</p>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="screen" id="screen-diagnosis">
+      <div style="text-align: center; margin-bottom: 35px;">
+        <div style="font-size: 3.5rem; margin-bottom: 10px;">✨</div>
+        <h1 class="text-gradient" style="font-size: 2.4rem; margin-bottom: 10px;">Tu Perfil de Bienestar</h1>
+        <p style="color: var(--text-muted); font-size: 1.15rem; font-weight: 600;">Basado en tus respuestas</p>
+      </div>
+
+      <div class="diag-section">
+        <h3>📋 Estado General</h3>
+        <p id="diag-estado"></p>
+      </div>
+
+      <div class="diag-section">
+        <h3>🔎 Posibles Causas</h3>
+        <p id="diag-causas"></p>
+      </div>
+
+      <div class="diag-section">
+        <h3>✨ Hábitos Recomendados</h3>
+        <ul id="diag-habitos"></ul>
+      </div>
+
+      <div class="diag-section">
+        <h3>🌿 Apoyo Nutracéutico</h3>
+        <p style="margin-bottom: 12px; font-weight: 600; color: var(--text-main);">Para complementar tus hábitos de
+          forma orgánica:</p>
+        <ul id="diag-productos"></ul>
+      </div>
+
+      <div
+        style="background: #ffffff; padding: 35px 24px; border: 2px solid var(--primary-light); border-radius: 25px; margin-top: 35px; text-align: center; box-shadow: 0 15px 40px rgba(16, 185, 129, 0.08);">
+        <h2 style="margin-bottom: 15px; font-size: 1.8rem; color: var(--primary-dark);">Pasa a la acción 💚</h2>
+        <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 25px; line-height: 1.6;">Habla conmigo
+          directamente en WhatsApp para recibir tu protocolo exacto y asesoría personalizada sin costo.</p>
+        <a id="btn-wa-si" href="#" class="btn-wa" target="_blank" rel="noopener">
+          <span style="font-size: 1.6rem;">💬</span> Escribir por WhatsApp
+        </a>
+
+        <button class="btn-secondary" onclick="showThanks()">No por ahora, gracias</button>
+      </div>
+
+      <div class="disclaimer">
+        ⚠️ <strong>Aviso:</strong> Esta orientación es de carácter informativo. No reemplaza la consulta médica
+        profesional ni constituye un diagnóstico clínico.
+      </div>
+    </div>
+
+    <!-- Thank You Screen -->
+    <div class="screen" id="screen-thanks">
+      <div style="text-align: center; margin-top: 40px;">
+        <div style="font-size: 4rem; margin-bottom: 25px;">🌿</div>
+        <h1 class="text-gradient" style="font-size: 2.4rem; margin-bottom: 20px;">¡Gracias por tu tiempo!</h1>
+        <p class="subtitle" style="font-size: 1.2rem; margin-bottom: 35px; color: var(--text-main);">Recuerda que cada
+          pequeño paso hacia tu bienestar cuenta. Si en algún momento decides dar ese siguiente paso, estaremos aquí
+          para acompañarte. 💚</p>
+
+        <div class="social-card">
+          <h3>Únete a nuestra comunidad</h3>
+          <p>Síguenos para más consejos de bienestar natural, recetas detox y motivación diaria.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/Detox_Inteligente" target="_blank" class="social-btn instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61589146181542" target="_blank"
+              class="social-btn facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <button class="btn-secondary" style="margin-top: 45px; border: 2px solid #e2e8f0; background: #fff;"
+          onclick="goTo(0)">↻ Reiniciar encuesta</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 · Detox Inteligente · Asesoría de bienestar natural
     </div>
   </div>
 
-  <div class="footer">
-    © 2026 · Detox Inteligente · Asesoría de bienestar natural
-  </div>
-</div>
+  <script>
+    const TOTAL_QUESTIONS = 6;
+    // NUMERO DEFINITIVO PARA VENTAS
+    const WA_NUMBER = '573159874626';
+    const answers = {};
 
-<script>
-const TOTAL_QUESTIONS = 6;
-// NUMERO DEFINITIVO PARA VENTAS
-const WA_NUMBER = '573159874626';
-const answers = {};
+    function goTo(n) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + n).classList.add('active');
+      updateProgress(n);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-function goTo(n) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-' + n).classList.add('active');
-  updateProgress(n);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+    function updateProgress(step) {
+      const container = document.getElementById('progressContainer');
+      if (step === 0 || step === 'loading' || step === 'diagnosis' || step === 'thanks') {
+        container.style.display = 'none';
+      } else {
+        container.style.display = 'block';
+        const pct = Math.round(((step - 1) / TOTAL_QUESTIONS) * 100);
+        document.getElementById('progressBar').style.width = pct + '%';
+        document.getElementById('progressStep').innerText = 'Paso ' + step + ' de ' + TOTAL_QUESTIONS;
+        document.getElementById('progressPct').innerText = pct + '%';
+      }
+    }
 
-function updateProgress(step) {
-  const container = document.getElementById('progressContainer');
-  if (step === 0 || step === 'loading' || step === 'diagnosis' || step === 'thanks') {
-    container.style.display = 'none';
-  } else {
-    container.style.display = 'block';
-    const pct = Math.round(((step - 1) / TOTAL_QUESTIONS) * 100);
-    document.getElementById('progressBar').style.width = pct + '%';
-    document.getElementById('progressStep').innerText = 'Paso ' + step + ' de ' + TOTAL_QUESTIONS;
-    document.getElementById('progressPct').innerText = pct + '%';
-  }
-}
+    function select(q, tag, emoji, text) {
+      answers[q] = { tag, text };
+      document.querySelectorAll('#opts-' + q + ' .option-btn').forEach(b => b.classList.remove('selected'));
+      event.currentTarget.classList.add('selected');
+      const btn = document.getElementById('next-' + q);
+      btn.disabled = false;
+    }
 
-function select(q, tag, emoji, text) {
-  answers[q] = { tag, text };
-  document.querySelectorAll('#opts-' + q + ' .option-btn').forEach(b => b.classList.remove('selected'));
-  event.currentTarget.classList.add('selected');
-  const btn = document.getElementById('next-' + q);
-  btn.disabled = false;
-}
+    function showLoading() {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-loading').classList.add('active');
+      updateProgress('loading');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
 
-function showLoading() {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-loading').classList.add('active');
-  updateProgress('loading');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  
-  setTimeout(() => { 
-    buildDiagnosis(); 
-    showDiagnosis(); 
-  }, 2200);
-}
+      setTimeout(() => {
+        buildDiagnosis();
+        showDiagnosis();
+      }, 2200);
+    }
 
-function showDiagnosis() {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-diagnosis').classList.add('active');
-  updateProgress('diagnosis');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+    function showDiagnosis() {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-diagnosis').classList.add('active');
+      updateProgress('diagnosis');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-function showThanks() {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-thanks').classList.add('active');
-  updateProgress('thanks');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+    function showThanks() {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-thanks').classList.add('active');
+      updateProgress('thanks');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-function buildDiagnosis() {
-  const goal = answers[1]?.tag;
-  const energy = answers[2]?.tag;
-  const dig = answers[3]?.tag;
-  const anx = answers[4]?.tag;
-  const sleep = answers[5]?.tag;
-  
-  let estado = '', causas = '', habitos = [], productos = [];
+    function buildDiagnosis() {
+      const goal = answers[1]?.tag;
+      const energy = answers[2]?.tag;
+      const dig = answers[3]?.tag;
+      const anx = answers[4]?.tag;
+      const sleep = answers[5]?.tag;
 
-  if (goal === 'energia' || energy === 'bajo' || sleep === 'malo') {
-    estado = 'Tu perfil indica un <strong>agotamiento físico y mental importante</strong>. La falta de descanso y los niveles de energía bajos son señales de que tu cuerpo necesita apoyo para recuperar su vitalidad natural.';
-  } else if (goal === 'peso' || anx === 'alta' || anx === 'media') {
-    estado = 'Tu perfil muestra una tendencia a <strong>retención de peso y picos de ansiedad</strong> por la comida. Esto indica que tu metabolismo puede necesitar un reinicio y equilibrio hormonal.';
-  } else if (goal === 'digestion' || dig === 'mal' || dig === 'irregular') {
-    estado = 'Tu perfil digestivo sugiere una <strong>microbiota intestinal desequilibrada</strong>. La hinchazón, irregularidad y pesadez son señales de que tu intestino necesita atención prioritaria.';
-  } else if (goal === 'estres' || anx === 'alta') {
-    estado = 'Tu perfil indica <strong>niveles elevados de estrés crónico</strong>. El cortisol elevado impacta tu sueño, peso y digestión simultáneamente, generando un ciclo de agotamiento.';
-  } else {
-    estado = 'Tu perfil muestra un <strong>estado general aceptable</strong>, pero con margen de mejora. Con ajustes estratégicos y nutrición focalizada puedes elevar tu bienestar a un nivel óptimo.';
-  }
+      let estado = '', causas = '', habitos = [], productos = [];
 
-  if (dig === 'mal' || dig === 'irregular') {
-    causas = 'Desequilibrio en la microbiota intestinal, permeabilidad intestinal, posible déficit de enzimas digestivas y baja ingesta de fibra prebiótica.';
-  } else if (energy === 'bajo' || sleep === 'malo') {
-    causas = 'Posible déficit de magnesio, vitaminas del complejo B y hierro. Alteraciones en el ritmo circadiano y sobrecarga de toxinas acumuladas en el hígado.';
-  } else if (anx === 'alta' || anx === 'media') {
-    causas = 'Desequilibrio en los niveles de glucosa en sangre, déficit de cromo y zinc, y estrés que dispara el hambre emocional.';
-  } else {
-    causas = 'Factores combinados de estilo de vida como sedentarismo, alimentación ultraprocesada, hidratación insuficiente y estrés diario.';
-  }
+      if (goal === 'energia' || energy === 'bajo' || sleep === 'malo') {
+        estado = 'Tu perfil indica un <strong>agotamiento físico y mental importante</strong>. La falta de descanso y los niveles de energía bajos son señales de que tu cuerpo necesita apoyo para recuperar su vitalidad natural.';
+      } else if (goal === 'peso' || anx === 'alta' || anx === 'media') {
+        estado = 'Tu perfil muestra una tendencia a <strong>retención de peso y picos de ansiedad</strong> por la comida. Esto indica que tu metabolismo puede necesitar un reinicio y equilibrio hormonal.';
+      } else if (goal === 'digestion' || dig === 'mal' || dig === 'irregular') {
+        estado = 'Tu perfil digestivo sugiere una <strong>microbiota intestinal desequilibrada</strong>. La hinchazón, irregularidad y pesadez son señales de que tu intestino necesita atención prioritaria.';
+      } else if (goal === 'estres' || anx === 'alta') {
+        estado = 'Tu perfil indica <strong>niveles elevados de estrés crónico</strong>. El cortisol elevado impacta tu sueño, peso y digestión simultáneamente, generando un ciclo de agotamiento.';
+      } else {
+        estado = 'Tu perfil muestra un <strong>estado general aceptable</strong>, pero con margen de mejora. Con ajustes estratégicos y nutrición focalizada puedes elevar tu bienestar a un nivel óptimo.';
+      }
 
-  if (sleep === 'malo' || sleep === 'regular') {
-    habitos.push('Establece una rutina de sueño fija — acuéstate y levántate a la misma hora.');
-    habitos.push('Evita pantallas 60 minutos antes de dormir para no afectar tu melatonina.');
-  }
-  if (dig === 'mal' || dig === 'irregular') {
-    habitos.push('Incorpora alimentos fermentados y reduce harinas refinadas.');
-    habitos.push('Camina 10-15 min después de comidas principales para activar el tránsito intestinal.');
-  }
-  if (anx === 'alta' || anx === 'media') {
-    habitos.push('Come proteínas y grasas saludables en el desayuno para estabilizar tu glucosa el resto del día.');
-  }
-  if (energy === 'bajo' || energy === 'medio' || habitos.length === 0) {
-    habitos.push('Hidratación óptima: 8 vasos de agua al día, empezando con 2 en ayunas.');
-    habitos.push('Dedica 10 minutos al día a respiración diafragmática para reducir el estrés.');
-  }
+      if (dig === 'mal' || dig === 'irregular') {
+        causas = 'Desequilibrio en la microbiota intestinal, permeabilidad intestinal, posible déficit de enzimas digestivas y baja ingesta de fibra prebiótica.';
+      } else if (energy === 'bajo' || sleep === 'malo') {
+        causas = 'Posible déficit de magnesio, vitaminas del complejo B y hierro. Alteraciones en el ritmo circadiano y sobrecarga de toxinas acumuladas en el hígado.';
+      } else if (anx === 'alta' || anx === 'media') {
+        causas = 'Desequilibrio en los niveles de glucosa en sangre, déficit de cromo y zinc, y estrés que dispara el hambre emocional.';
+      } else {
+        causas = 'Factores combinados de estilo de vida como sedentarismo, alimentación ultraprocesada, hidratación insuficiente y estrés diario.';
+      }
 
-  if (dig === 'mal' || dig === 'irregular') {
-    productos.push('<strong>Fibras prebióticas y probióticos</strong> vivos para regenerar la flora intestinal y regular el tránsito.');
-    productos.push('<strong>Enzimas digestivas</strong> para evitar pesadez post-comidas.');
-  }
-  if (energy === 'bajo' || sleep === 'malo') {
-    productos.push('<strong>Complejo vitamínico natural y aminoácidos</strong> que disipan la fatiga física y mental.');
-    productos.push('Bebidas relajantes libres de azúcar para inducir un sueño profundo y reparador.');
-  }
-  if (goal === 'peso' || anx === 'alta') {
-    productos.push('<strong>Extractos de té verde, rojo y negro</strong> para acelerar el metabolismo y quemar grasa.');
-    productos.push('<strong>Fibras solubles con cromo</strong> para controlar la ansiedad por dulces y carbohidratos.');
-  }
-  if (productos.length === 0) {
-    productos.push('<strong>Bebidas nutracéuticas ricas en antioxidantes</strong> para elevar el sistema inmunológico y prevenir envejecimiento prematuro.');
-  }
+      if (sleep === 'malo' || sleep === 'regular') {
+        habitos.push('Establece una rutina de sueño fija — acuéstate y levántate a la misma hora.');
+        habitos.push('Evita pantallas 60 minutos antes de dormir para no afectar tu melatonina.');
+      }
+      if (dig === 'mal' || dig === 'irregular') {
+        habitos.push('Incorpora alimentos fermentados y reduce harinas refinadas.');
+        habitos.push('Camina 10-15 min después de comidas principales para activar el tránsito intestinal.');
+      }
+      if (anx === 'alta' || anx === 'media') {
+        habitos.push('Come proteínas y grasas saludables en el desayuno para estabilizar tu glucosa el resto del día.');
+      }
+      if (energy === 'bajo' || energy === 'medio' || habitos.length === 0) {
+        habitos.push('Hidratación óptima: 8 vasos de agua al día, empezando con 2 en ayunas.');
+        habitos.push('Dedica 10 minutos al día a respiración diafragmática para reducir el estrés.');
+      }
 
-  document.getElementById('diag-estado').innerHTML = estado;
-  document.getElementById('diag-causas').innerHTML = causas;
-  document.getElementById('diag-habitos').innerHTML = habitos.map(h => `<li>${h}</li>`).join('');
-  document.getElementById('diag-productos').innerHTML = productos.map(p => `<li>${p}</li>`).join('');
+      if (dig === 'mal' || dig === 'irregular') {
+        productos.push('<strong>Fibras prebióticas y probióticos</strong> vivos para regenerar la flora intestinal y regular el tránsito.');
+        productos.push('<strong>Enzimas digestivas</strong> para evitar pesadez post-comidas.');
+      }
+      if (energy === 'bajo' || sleep === 'malo') {
+        productos.push('<strong>Complejo vitamínico natural y aminoácidos</strong> que disipan la fatiga física y mental.');
+        productos.push('Bebidas relajantes libres de azúcar para inducir un sueño profundo y reparador.');
+      }
+      if (goal === 'peso' || anx === 'alta') {
+        productos.push('<strong>Extractos de té verde, rojo y negro</strong> para acelerar el metabolismo y quemar grasa.');
+        productos.push('<strong>Fibras solubles con cromo</strong> para controlar la ansiedad por dulces y carbohidratos.');
+      }
+      if (productos.length === 0) {
+        productos.push('<strong>Bebidas nutracéuticas ricas en antioxidantes</strong> para elevar el sistema inmunológico y prevenir envejecimiento prematuro.');
+      }
 
-  // PARA EVITAR ERRORES DE ENCODING EN WHATSAPP:
-  // Se han eliminado todas las tildes, enyes y emojis del string base en JS.
-  // Es un texto completamente plano y seguro (ASCII puro).
-  const summary = 
-    "Hola! Acabo de completar la encuesta de salud de Detox Inteligente y me gustaria recibir mi asesoria personalizada.\n\n" +
-    "Mi perfil:\n" +
-    "- Quiero mejorar: " + (answers[1] ? answers[1].text : "") + "\n" +
-    "- Me siento: " + (answers[2] ? answers[2].text : "") + "\n" +
-    "- Mi digestion: " + (answers[3] ? answers[3].text : "") + "\n" +
-    "- Mi descanso: " + (answers[5] ? answers[5].text : "") + "\n\n" +
-    "Puedes ayudarme con un plan detox Fuxion para mi caso?";
-  
-  document.getElementById('btn-wa-si').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(summary);
-}
+      document.getElementById('diag-estado').innerHTML = estado;
+      document.getElementById('diag-causas').innerHTML = causas;
+      document.getElementById('diag-habitos').innerHTML = habitos.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('diag-productos').innerHTML = productos.map(p => `<li>${p}</li>`).join('');
 
-// Iniciar
-updateProgress(0);
-</script>
+      // PARA EVITAR ERRORES DE ENCODING EN WHATSAPP:
+      // Se han eliminado todas las tildes, enyes y emojis del string base en JS.
+      // Es un texto completamente plano y seguro (ASCII puro).
+      const summary =
+        "Hola! Acabo de completar la encuesta de salud de Detox Inteligente y me gustaria recibir mi asesoria personalizada.\n\n" +
+        "Mi perfil:\n" +
+        "- Quiero mejorar: " + (answers[1] ? answers[1].text : "") + "\n" +
+        "- Me siento: " + (answers[2] ? answers[2].text : "") + "\n" +
+        "- Mi digestion: " + (answers[3] ? answers[3].text : "") + "\n" +
+        "- Mi descanso: " + (answers[5] ? answers[5].text : "") + "\n\n" +
+        "Puedes ayudarme con un plan detox Fuxion para mi caso?";
+
+      document.getElementById('btn-wa-si').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(summary);
+    }
+
+    // Iniciar
+    updateProgress(0);
+  </script>
 </body>
+
 </html>
